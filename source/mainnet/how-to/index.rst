@@ -37,6 +37,7 @@ Step-by-step guides for completing specific tasks on Concordium. Browse all guid
         - :doc:`Create an account <integrations/wallet-sdk/wallet-sdk-credential-deployment>`
         - :doc:`Submit a transaction to a Concordium node <integrations/wallet-sdk/wallet-sdk-account-transaction>`
         - :doc:`Get the list of identity providers <integrations/wallet-sdk/wallet-sdk-identity-provider>`
+        - :doc:`Onboard users from external identity wallets <integrations/wallet-sdk/wallet-sdk-external-wallet-onboarding>`
 
       - :doc:`Integrate Concordium in a crypto wallet <integrations/wallet-integration/wallet-integration>`
 
