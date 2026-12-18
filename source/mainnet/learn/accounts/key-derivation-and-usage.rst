@@ -89,6 +89,7 @@ The Concordium IDApp uses the same key derivation structure for:
 
 The IDApp does not derive account keys (subtree 0'). Account keys are produced by the account wallets using their own key generation methods.
 For third-party wallet implementations, we recommend using the derivation path: m/44'/919'/0'/0'/accountIndex'.
+The account key does not have to come from a seed phrase: a wallet may also hold it in a hardware security module (HSM) or with a custody provider's MPC signer, and pass only the public key to the IDApp. See :ref:`integration via the Concordium ID App <option-2-id-app>`.
 
 Legacy derivation tree
 ======================

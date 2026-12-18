@@ -26,11 +26,22 @@ After successful identity verification, the account holder receives a Concordium
 
 The Concordium ID is foundational to the accountability and privacy features of the Concordium blockchain.
 
+A wallet can obtain and hold the identity itself, or leave identity management to the Concordium ID App, which holds the identity and issues the account creation payload that the wallet signs. See :ref:`integration via the Concordium ID App <option-2-id-app>`.
+
 .. Note::
 
    It is possible to create a company identity using corporate documents rather than individual identification.
    Company identities are only relevant for specific business use cases and have different creation requirements than individual identities.
-   For more information, see `Company identity creation <https://developer.concordium.software/en/mainnet/net/guides/company-identities.html#company-identities>`_.
+   For more information, see :ref:`Company identity creation <company-identities>`.
+
+.. _identity-expiry:
+
+Identity expiry
+---------------
+
+An identity has an expiry date. After it expires, no new accounts or credentials can be created from it. Accounts that were already created keep working and can still send transactions; expiry does not affect them.
+
+Identities cannot be renewed today. To create new accounts after expiry, obtain a new identity by going through identity verification again.
 
 .. _web3-id:
 
@@ -81,7 +92,7 @@ Understanding Concordium's identity framework requires familiarity with several 
 
 * **Wallet**: A wallet is a secure application where users manage their accounts, hold and transfer tokens on the network, and store Identity Credentials issued by Identity Providers. It also enables users to generate zero-knowledge proofs to share verified identity information without revealing personal data. :doc:`View wallet setup guides <../../technical-reference/wallets/guides/setup-wallets-lp>`.
 
-* **Seed (phrase)**: A seed phrase is secret randomness created during wallet initialization. All cryptographic material needed for identity and account credentials is derived from this seed, allowing users to recover their Concordium accounts if needed.
+* **Seed (phrase)**: A seed phrase is secret randomness created during wallet initialization. In Concordium's wallets, all cryptographic material needed for identity and account credentials is derived from this seed, allowing users to recover their Concordium accounts if needed. A third-party wallet may hold the account key outside a seed phrase; see :ref:`integration via the Concordium ID App <option-2-id-app>`.
 
 * **Public Holder Identifier**: An encrypted mapping between the user's Identity Credentials and their account. This identifier requires a court order and multiple Privacy Guardians to be decrypted.
 
