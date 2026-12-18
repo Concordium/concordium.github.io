@@ -9,11 +9,11 @@ Company identity creation
 
 .. admonition:: At a glance
 
-   This guide shows you how to create a company identity on Concordium through the Global FinReg identity provider. You will need the Concordium Wallet for Web or CryptoX app, a registered company, and relevant business documents for Global FinReg. When you are done, you will have a company identity and account on Concordium that can be used for institutional operations.
+   This guide shows you how to create a company identity on Concordium through the Global FinReg identity provider. You will need the |bw|, the |cryptox| or the Concordium ID App, a registered company, and relevant business documents for Global FinReg. When you are done, you will have a company identity and account on Concordium that can be used for institutional operations.
 
 A company identity is for companies that need an identity and accounts on the Concordium blockchain, but don't want that identity to belong to a specific person. Company identities are therefore issued with documents that identify the company and not an individual. Company identities are only relevant for a few companies, such as crypto exchanges.
 
-Company identities can only be created through the |bw| or |cryptox| using Global FinReg as the identity provider. You cannot use the Desktop Wallet for this purpose.
+Company identities are created through the |bw|, the |cryptox| or the Concordium ID App, using Global FinReg as the identity provider. You cannot use the Desktop Wallet for this purpose.
 
 The information below describes how to create a company identity, how to create accounts with a company identity, and how to recover a company identity. If you experience issues, please contact Concordium’s technical support via support@concordium.software.
 
@@ -21,6 +21,10 @@ Request identity
 ================
 
 To create a company identity using Global FinReg, first :ref:`download <downloads-cryptox>` the |bw| or the |cryptox|, then follow the steps outlined below.
+
+.. note::
+
+   The Concordium ID App can also hold a company identity. The identity is issued through Global FinReg in the same way; the steps below show the |bw| and the |cryptox|.
 
 Initiate the request from a Concordium wallet
 ---------------------------------------------
@@ -78,6 +82,6 @@ After completing these steps, you can use your company identity to create accoun
 Identity recovery
 =================
 
-Since identities are created directly through the |bw| or |cryptox|, identity recovery is performed through the wallet recovery process.
+Identity recovery is performed through the recovery process of the wallet or app that holds the identity.
 
-For detailed instructions on wallet recovery, please refer to the :ref:`recover your wallet <backup-import-recover>` guide.
+For a company identity held in the |bw| or the |cryptox|, please refer to the :ref:`recover your wallet <backup-import-recover>` guide.

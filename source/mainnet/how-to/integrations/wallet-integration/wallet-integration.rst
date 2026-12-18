@@ -18,7 +18,7 @@ Concordium is an AI infrastructure for the agentic economy, powered by a public,
 
 Integrating Concordium involves implementing support for several protocol-specific features:
 
-* **Identity layer management:** handling verified on-chain identities
+* **Identity layer management:** handling verified on-chain identities, either directly with an identity provider or through the Concordium ID App. See :ref:`the two integration options <integrating-identity-layer>`.
 * **Zero-knowledge proofs (ZKPs):** managing cryptographic proofs for privacy-preserving identity verification
 * **Transaction types:** supporting CCD transfers, smart contracts, staking, and protocol-level tokens
 * **Staking functionality:** enabling users to delegate CCD and earn rewards
