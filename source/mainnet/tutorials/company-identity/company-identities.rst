@@ -20,11 +20,7 @@ The information below describes how to create a company identity, how to create 
 Request identity
 ================
 
-To create a company identity using Global FinReg, first :ref:`download <downloads-cryptox>` the |bw| or the |cryptox|, then follow the steps outlined below.
-
-.. note::
-
-   The Concordium ID App can also hold a company identity. The identity is issued through Global FinReg in the same way; the steps below show the |bw| and the |cryptox|.
+To create a company identity using Global FinReg, first :ref:`download <downloads-cryptox>` the |bw| or the |cryptox|, then follow the steps outlined below. To request it from the Concordium ID App instead, see :ref:`company-identity-id-app`.
 
 Initiate the request from a Concordium wallet
 ---------------------------------------------
@@ -79,9 +75,33 @@ Finalize validation and create accounts
 
 After completing these steps, you can use your company identity to create accounts on the Concordium blockchain as described in the :ref:`Create account<create-account>` guide.
 
+.. _company-identity-id-app:
+
+Request a company identity from the Concordium ID App
+-----------------------------------------------------
+
+The Concordium ID App can hold a company identity. Global FinReg issues it, as for the wallets above.
+
+* On the **My Identity** screen, swipe to the empty card at the end of the row and tap **Add New ID**.
+
+* On the **Verify your Identity** screen, select the identity type **Business**. The screen shows that the ID will be issued by Global FinReg (Business ID). Tap **Continue**.
+
+* The app opens Global FinReg's company verification page in the browser. A Global FinReg account is required, so sign in or create one.
+
+* Global FinReg offers two routes, and its own pages guide you through either:
+
+   * **Fast route**, for a company whose Legal Entity Identifier (LEI) is already managed by Global FinReg. Approval is immediate.
+   * **Standard route**: select the company, upload a document showing ownership or signing authority, and complete an identity check. Global FinReg reviews the request before approving it.
+
+   See `Global FinReg <https://globalfinreg.com/en>`_.
+
+* Once approved, the identity appears on the **My Identity** screen as a **Company** card showing the legal name and country. Opening the card shows the ID type Company with the fields Legal name, Legal country, Business number, Legal Entity Identifier, and Verified by (Global FinReg).
+
+Accounts are then created from a wallet that integrates with the ID App; see :ref:`integration via the Concordium ID App <option-2-id-app>`.
+
 Identity recovery
 =================
 
-Identity recovery is performed through the recovery process of the wallet or app that holds the identity.
+Identity recovery is performed through the recovery process of the wallet or app that holds the identity. There is no separate recovery process for company identities.
 
-For a company identity held in the |bw| or the |cryptox|, please refer to the :ref:`recover your wallet <backup-import-recover>` guide.
+For a company identity held in the |bw| or the |cryptox|, please refer to the :ref:`recover your wallet <backup-import-recover>` guide. In the Concordium ID App, enter the seed phrase; the app recovers the identity automatically.
