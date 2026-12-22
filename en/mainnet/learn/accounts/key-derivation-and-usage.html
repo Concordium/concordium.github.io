@@ -52,7 +52,7 @@
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/learn/accounts/key-derivation-and-usage.90c061d6-04f1-46c6-a88a-429c825e6ed2.js"></script>
+    <script defer="defer" src="../../_static/tippy/learn/accounts/key-derivation-and-usage.125ff16d-d475-4347-8a0d-8253078e6a7f.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'learn/accounts/key-derivation-and-usage';</script>
     <link rel="canonical" href="https://docs.concordium.com/en/mainnet/learn/accounts/key-derivation-and-usage.html" />
     <link rel="icon" href="../../_static/concordium-logo-no-text.svg"/>
@@ -652,7 +652,8 @@ This structure is reflected in the key derivation tree structure:</p>
 <li><p>Pedersen commitment randomness (subtree 5’)</p></li>
 </ul>
 <p>The IDApp does not derive account keys (subtree 0’). Account keys are produced by the account wallets using their own key generation methods.
-For third-party wallet implementations, we recommend using the derivation path: m/44’/919’/0’/0’/accountIndex’.</p>
+For third-party wallet implementations, we recommend using the derivation path: m/44’/919’/0’/0’/accountIndex’.
+The account key does not have to come from a seed phrase: a wallet may also hold it in a hardware security module (HSM) or with a custody provider’s MPC signer, and pass only the public key to the IDApp. See <a class="reference internal" href="../../how-to/integrations/wallet-integration/integrating-identity-layer.html#option-2-id-app"><span class="std std-ref">integration via the Concordium ID App</span></a>.</p>
 </section>
 <section id="legacy-derivation-tree">
 <h2>Legacy derivation tree<a class="headerlink" href="#legacy-derivation-tree" title="Link to this heading">#</a></h2>

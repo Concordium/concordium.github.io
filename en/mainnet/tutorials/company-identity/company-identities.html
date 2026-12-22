@@ -52,7 +52,7 @@
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../_static/tippy/tutorials/company-identity/company-identities.4f8b760a-9451-46d6-9a5f-d71d7f68d7be.js"></script>
+    <script defer="defer" src="../../_static/tippy/tutorials/company-identity/company-identities.2290f1f5-3854-4170-8277-e5f6a5259275.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/company-identity/company-identities';</script>
     <link rel="canonical" href="https://docs.concordium.com/en/mainnet/tutorials/company-identity/company-identities.html" />
     <link rel="icon" href="../../_static/concordium-logo-no-text.svg"/>
@@ -662,14 +662,14 @@
 <span id="company-identities"></span><h1>Company identity creation<a class="headerlink" href="#company-identity-creation" title="Link to this heading">#</a></h1>
 <div class="admonition-at-a-glance admonition">
 <p class="admonition-title">At a glance</p>
-<p>This guide shows you how to create a company identity on Concordium through the Global FinReg identity provider. You will need the Concordium Wallet for Web or CryptoX app, a registered company, and relevant business documents for Global FinReg. When you are done, you will have a company identity and account on Concordium that can be used for institutional operations.</p>
+<p>This guide shows you how to create a company identity on Concordium through the Global FinReg identity provider. You will need the Concordium Wallet for Web, the Concordium Wallet or the Concordium ID App, a registered company, and relevant business documents for Global FinReg. When you are done, you will have a company identity and account on Concordium that can be used for institutional operations.</p>
 </div>
 <p>A company identity is for companies that need an identity and accounts on the Concordium blockchain, but don’t want that identity to belong to a specific person. Company identities are therefore issued with documents that identify the company and not an individual. Company identities are only relevant for a few companies, such as crypto exchanges.</p>
-<p>Company identities can only be created through the Concordium Wallet for Web or Concordium Wallet using Global FinReg as the identity provider. You cannot use the Desktop Wallet for this purpose.</p>
+<p>Company identities are created through the Concordium Wallet for Web, the Concordium Wallet or the Concordium ID App, using Global FinReg as the identity provider. You cannot use the Desktop Wallet for this purpose.</p>
 <p>The information below describes how to create a company identity, how to create accounts with a company identity, and how to recover a company identity. If you experience issues, please contact Concordium’s technical support via <a class="reference external" href="mailto:support&#37;&#52;&#48;concordium&#46;software">support<span>&#64;</span>concordium<span>&#46;</span>software</a>.</p>
 <section id="request-identity">
 <h2>Request identity<a class="headerlink" href="#request-identity" title="Link to this heading">#</a></h2>
-<p>To create a company identity using Global FinReg, first <a class="reference internal" href="../../downloads.html#downloads-cryptox"><span class="std std-ref">download</span></a> the Concordium Wallet for Web or the Concordium Wallet, then follow the steps outlined below.</p>
+<p>To create a company identity using Global FinReg, first <a class="reference internal" href="../../downloads.html#downloads-cryptox"><span class="std std-ref">download</span></a> the Concordium Wallet for Web or the Concordium Wallet, then follow the steps outlined below. To request it from the Concordium ID App instead, see <a class="reference internal" href="#company-identity-id-app"><span class="std std-ref">Request a company identity from the Concordium ID App</span></a>.</p>
 <section id="initiate-the-request-from-a-concordium-wallet">
 <h3>Initiate the request from a Concordium wallet<a class="headerlink" href="#initiate-the-request-from-a-concordium-wallet" title="Link to this heading">#</a></h3>
 <ul>
@@ -724,11 +724,31 @@
 </ul>
 <p>After completing these steps, you can use your company identity to create accounts on the Concordium blockchain as described in the <a class="reference internal" href="../../technical-reference/wallets/guides/create-account.html#create-account"><span class="std std-ref">Create account</span></a> guide.</p>
 </section>
+<section id="request-a-company-identity-from-the-concordium-id-app">
+<span id="company-identity-id-app"></span><h3>Request a company identity from the Concordium ID App<a class="headerlink" href="#request-a-company-identity-from-the-concordium-id-app" title="Link to this heading">#</a></h3>
+<p>The Concordium ID App can hold a company identity. Global FinReg issues it, as for the wallets above.</p>
+<ul>
+<li><p>On the <strong>My Identity</strong> screen, swipe to the empty card at the end of the row and tap <strong>Add New ID</strong>.</p></li>
+<li><p>On the <strong>Verify your Identity</strong> screen, select the identity type <strong>Business</strong>. The screen shows that the ID will be issued by Global FinReg (Business ID). Tap <strong>Continue</strong>.</p></li>
+<li><p>The app opens Global FinReg’s company verification page in the browser. A Global FinReg account is required, so sign in or create one.</p></li>
+<li><p>Global FinReg offers two routes, and its own pages guide you through either:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><strong>Fast route</strong>, for a company whose Legal Entity Identifier (LEI) is already managed by Global FinReg. Approval is immediate.</p></li>
+<li><p><strong>Standard route</strong>: select the company, upload a document showing ownership or signing authority, and complete an identity check. Global FinReg reviews the request before approving it.</p></li>
+</ul>
+<p>See <a class="reference external" href="https://globalfinreg.com/en">Global FinReg</a>.</p>
+</div></blockquote>
+</li>
+<li><p>Once approved, the identity appears on the <strong>My Identity</strong> screen as a <strong>Company</strong> card showing the legal name and country. Opening the card shows the ID type Company with the fields Legal name, Legal country, Business number, Legal Entity Identifier, and Verified by (Global FinReg).</p></li>
+</ul>
+<p>Accounts are then created from a wallet that integrates with the ID App; see <a class="reference internal" href="../../how-to/integrations/wallet-integration/integrating-identity-layer.html#option-2-id-app"><span class="std std-ref">integration via the Concordium ID App</span></a>.</p>
+</section>
 </section>
 <section id="identity-recovery">
 <h2>Identity recovery<a class="headerlink" href="#identity-recovery" title="Link to this heading">#</a></h2>
-<p>Since identities are created directly through the Concordium Wallet for Web or Concordium Wallet, identity recovery is performed through the wallet recovery process.</p>
-<p>For detailed instructions on wallet recovery, please refer to the <a class="reference internal" href="../../technical-reference/wallets/guides/recovery.html#backup-import-recover"><span class="std std-ref">recover your wallet</span></a> guide.</p>
+<p>Identity recovery is performed through the recovery process of the wallet or app that holds the identity. There is no separate recovery process for company identities.</p>
+<p>For a company identity held in the Concordium Wallet for Web or the Concordium Wallet, please refer to the <a class="reference internal" href="../../technical-reference/wallets/guides/recovery.html#backup-import-recover"><span class="std std-ref">recover your wallet</span></a> guide. In the Concordium ID App, enter the seed phrase; the app recovers the identity automatically.</p>
 </section>
 </section>
 
@@ -819,6 +839,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#initiate-the-request-from-a-concordium-wallet">Initiate the request from a Concordium wallet</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#complete-verification">Complete verification</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#finalize-validation-and-create-accounts">Finalize validation and create accounts</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#request-a-company-identity-from-the-concordium-id-app">Request a company identity from the Concordium ID App</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#identity-recovery">Identity recovery</a></li>

@@ -111,7 +111,7 @@ Get a company identity and create mainnet accounts
 Get a company identity
 ----------------------
 
-A company identity belongs to your company, not to an individual employee. Global FinReg issues it, and you request it from |bw| or |cryptox|. The Desktop Wallet does not support company identities. You need only one company identity.
+A company identity belongs to your company, not to an individual employee. Global FinReg issues it, and you request it from the |bw|, the |cryptox| or the Concordium ID App. The Desktop Wallet does not support company identities. You need only one company identity.
 
 Before you start, prepare the following:
 

@@ -52,7 +52,7 @@
     <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
     <script defer="defer" src="https://unpkg.com/@popperjs/core@2"></script>
     <script defer="defer" src="https://unpkg.com/tippy.js@6"></script>
-    <script defer="defer" src="../../../_static/tippy/how-to/integrations/wallet-integration/integrating-identity-layer.1de742ce-6266-44e2-ae91-c9cfa5b08bf7.js"></script>
+    <script defer="defer" src="../../../_static/tippy/how-to/integrations/wallet-integration/integrating-identity-layer.6f5948fd-2c22-4cc1-9bce-d92dd006fff3.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'how-to/integrations/wallet-integration/integrating-identity-layer';</script>
     <link rel="canonical" href="https://docs.concordium.com/en/mainnet/how-to/integrations/wallet-integration/integrating-identity-layer.html" />
     <link rel="icon" href="../../../_static/concordium-logo-no-text.svg"/>
@@ -667,9 +667,21 @@
 <section id="option-2-integration-via-the-concordium-id-app">
 <span id="option-2-id-app"></span><h2>Option 2: integration via the Concordium ID App<a class="headerlink" href="#option-2-integration-via-the-concordium-id-app" title="Link to this heading">#</a></h2>
 <p>This approach offloads the entire identity lifecycle to the dedicated Concordium ID App. Your wallet uses the WalletConnect protocol to securely connect with the ID App, which manages and stores the identity object. Your wallet simply requests the necessary commitments for account creation, without ever taking custody of the private credential itself.</p>
+<section id="how-account-creation-works">
+<h3>How account creation works<a class="headerlink" href="#how-account-creation-works" title="Link to this heading">#</a></h3>
+<p>The ID App holds the identity. Your wallet holds the account keys. An account is created in four steps:</p>
+<ol class="arabic simple">
+<li><p><strong>Your wallet provides the account key pair.</strong> The private key never leaves your wallet and is never shared with the ID App.</p></li>
+<li><p><strong>Your wallet sends the account public key to the ID App</strong> over WalletConnect, as an account creation request.</p></li>
+<li><p><strong>The ID App builds the account creation payload.</strong> After the user approves the request, the ID App uses the identity object to build an unsigned credential deployment transaction for that public key. It returns the transaction to your wallet together with the new account address.</p></li>
+<li><p><strong>Your wallet signs and submits.</strong> Your wallet signs the credential deployment transaction with the account private key and submits it to the chain. Creating an account costs no transaction fee.</p></li>
+</ol>
+<p>The account key does not have to come from a seed phrase. Your wallet can use its existing key management, so the key can be held in a hardware security module (HSM) or by a custody provider’s multi-party computation (MPC) signer. In that case only the public key is passed to the ID App, and the custody system signs the credential deployment transaction.</p>
+<p>The ID App can also hold a <a class="reference internal" href="../../../tutorials/company-identity/company-identities.html#company-identities"><span class="std std-ref">company identity</span></a>, so the same flow applies when the account belongs to a legal entity.</p>
 <p><strong>Advantage:</strong> This method simplifies integration and removes the significant security burden of storing and managing the user’s private identity object.</p>
 <p><strong>Consideration:</strong> The user is temporarily directed outside of your wallet’s UI to the Concordium ID App to complete the process.</p>
-<p><strong>Developer Tools:</strong> A dedicated, TypeScript-based SDK is available to easily manage the communication and secure data transfer between your wallet and the Concordium ID App.</p>
+<p><strong>Developer Tools:</strong> The TypeScript-based <a class="reference external" href="https://www.npmjs.com/package/&#64;concordium/id-app-sdk">Concordium ID App SDK</a> (<code class="docutils literal notranslate"><span class="pre">&#64;concordium/id-app-sdk</span></code>) manages the communication and secure data transfer between your wallet and the Concordium ID App. It provides the functions to build the account creation request, sign the returned credential deployment transaction and submit it. The integration guide is included in the package and published in the <a class="reference external" href="https://github.com/Concordium/id-app-sdk/blob/main/docs/Concordium-IDApp-SDK-v1.2-Integration-Guide.pdf">SDK repository</a>.</p>
+</section>
 </section>
 <section id="making-your-decision">
 <h2>Making your decision<a class="headerlink" href="#making-your-decision" title="Link to this heading">#</a></h2>
@@ -762,7 +774,10 @@
   <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#option-1-direct-id-provider-integration">Option 1: direct ID provider integration</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#option-2-integration-via-the-concordium-id-app">Option 2: integration via the Concordium ID App</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#option-2-integration-via-the-concordium-id-app">Option 2: integration via the Concordium ID App</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#how-account-creation-works">How account creation works</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#making-your-decision">Making your decision</a></li>
 </ul>
   </nav></div>
