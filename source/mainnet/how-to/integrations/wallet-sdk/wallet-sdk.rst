@@ -56,3 +56,4 @@ Below, you can find a link to the SDK package for your chosen technology, and an
     wallet-sdk-credential-deployment
     wallet-sdk-account-transaction
     wallet-sdk-identity-provider
+    wallet-sdk-external-wallet-onboarding
